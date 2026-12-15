@@ -1,0 +1,79 @@
+---
+layout: default
+title: Get an invoice
+---
+<section>
+<header class="main">
+  <p>Billing API reference sample</p>
+  <h1>Get an invoice</h1>
+  <p>Get an invoice and check whether it still needs payment. For example, look up an invoice before sending a past-due reminder. This request doesn't change the invoice or send a reminder.</p>
+</header>
+<p><strong>About this sample:</strong> The API and data are fictional. There is no live service at the example address.</p>
+
+<h2>Request and response</h2>
+<pre><code>GET /invoices/{invoiceId}?api-version=2026-12-01</code></pre>
+<p>The examples use a placeholder host and read your bearer token from <code>BILLING_API_TOKEN</code>.</p>
+<h3>Example request</h3>
+<pre><code>curl -i "https://api.billing.example/invoices/inv_10482?api-version=2026-12-01" \
+  -H "Authorization: Bearer ${BILLING_API_TOKEN}" \
+  -H "Accept: application/json"</code></pre>
+
+<h3>Example response</h3>
+<p>A <code>200 OK</code> means the lookup succeeded. To find out whether the customer paid, read <code>status</code>.</p>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+ETag: "7f3a2"
+Last-Modified: Mon, 14 Dec 2026 20:45:00 GMT
+
+{
+  "invoiceId": "inv_10482",
+  "status": "open",
+  "dueDate": "2026-12-18"
+}</code></pre>
+
+<h2>Request parameters</h2>
+<div class="table-wrapper"><table>
+<thead><tr><th scope="col">Parameter</th><th scope="col">Location</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><code>invoiceId</code></td><td>Path</td><td>Required string. Use the case-sensitive ID returned when the invoice was created, including the <code>inv_</code> prefix.</td></tr>
+<tr><td><code>api-version</code></td><td>Query</td><td>Required string. Use <code>2026-12-01</code>.</td></tr>
+</tbody></table></div>
+<p>Send an OAuth 2.0 bearer token with permission to read invoices. This request doesn't have a body.</p>
+
+<h2>Response fields</h2>
+<div class="table-wrapper"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><td><code>invoiceId</code></td><td>String</td><td>The ID of the invoice.</td></tr>
+<tr><td><code>status</code></td><td>String</td><td><code>draft</code>: not issued. <code>open</code>: issued and a balance remains. <code>paid</code>: paid in full. <code>void</code>: canceled and no longer collectible. Treat unrecognized values as unknown and don't send an automated reminder.</td></tr>
+<tr><td><code>dueDate</code></td><td>String (optional)</td><td>The payment due date in <code>YYYY-MM-DD</code> format. The response omits this field when no due date is set.</td></tr>
+<tr><td><code>paidAt</code></td><td>String (optional)</td><td>The RFC 3339 UTC timestamp when the invoice was paid in full, such as <code>2026-12-17T14:30:00Z</code>. The response omits this field unless the invoice is paid.</td></tr>
+</tbody></table></div>
+
+<h2>Using the response</h2>
+<p>For a past-due reminder, check that <code>status</code> is <code>open</code> and that <code>dueDate</code> is before today's date in the billing account's time zone.</p>
+<p>To check a cached response, send its <code>ETag</code> in the <code>If-None-Match</code> request header. If the invoice hasn't changed, the API returns <code>304 Not Modified</code> without a body. You can reuse the cached response.</p>
+
+<h2>Errors</h2>
+<p>Use <code>x-ms-error-code</code> or the matching <code>error.code</code> in the JSON body to handle errors in code. Use <code>error.message</code> to troubleshoot.</p>
+<div class="table-wrapper"><table>
+<thead><tr><th scope="col">HTTP status</th><th scope="col">Error code</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td><code>400 Bad Request</code></td><td><code>MissingApiVersionParameter</code>, <code>UnsupportedApiVersionValue</code></td><td>Include <code>api-version=2026-12-01</code>.</td></tr>
+<tr><td><code>401 Unauthorized</code></td><td><code>Unauthorized</code></td><td>Send a valid bearer token.</td></tr>
+<tr><td><code>403 Forbidden</code></td><td><code>Forbidden</code></td><td>Use a token with permission to read invoices.</td></tr>
+<tr><td><code>404 Not Found</code></td><td><code>InvoiceNotFound</code></td><td>Check the invoice ID and confirm the invoice belongs to your billing account.</td></tr>
+<tr><td><code>429 Too Many Requests</code></td><td><code>TooManyRequests</code></td><td>Wait the number of seconds in the <code>Retry-After</code> response header before retrying.</td></tr>
+</tbody></table></div>
+<h3>Example error response</h3>
+<pre><code>HTTP/1.1 404 Not Found
+Content-Type: application/json
+x-ms-error-code: InvoiceNotFound
+
+{
+  "error": {
+    "code": "InvoiceNotFound",
+    "message": "No invoice with ID inv_10482 was found in this billing account."
+  }
+}</code></pre>
+</section>

@@ -1,0 +1,361 @@
+---
+layout: default
+title: Standard operating procedures
+---
+<style>
+.sop-index { color:#3d4449 }
+.sop-index > header { margin-bottom:2.2rem }
+.sop-index > header p { font-size:1.1em; font-weight:700; margin:0 }
+.sop-grid { display:grid; grid-template-columns:8.25rem minmax(0,1fr); column-gap:1.75rem; align-items:start }
+.sop-jump { position:sticky; top:1.5rem; width:8.25rem; align-self:start; border:1px solid #d8e3e5; border-top:3px solid #235963; border-radius:.35rem; background:#f6f9f9; padding:.7rem }
+.sop-jump p { margin:0 0 .35rem; font-size:.86rem; font-weight:700 }
+.sop-jump a { display:block; border:0; padding:.3rem .1rem; color:#184d57; text-decoration:underline; text-underline-offset:.15em }
+.sop-jump a:focus-visible { outline:2px solid #235963; outline-offset:2px }
+.sop-content { min-width:0 }
+.sop-content > section { padding-bottom:2.25rem }
+.sop-content > section + section { border-top:1px solid #d8e3e5; padding-top:2.25rem }
+.sop-content h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.15; margin:0 0 .55em; scroll-margin-top:1.5rem }
+.sop-content h2 { margin:0 0 .35em }
+.sop-content hr { border:0; border-top:1px solid #aab9bd; margin:0 0 1.35rem }
+.sop-docid { margin-bottom:.65em; color:#355c65 }
+@media (min-width:1920px) {
+  .sop-index { margin-inline-start:4rem }
+  .sop-grid { grid-template-columns:0 minmax(0,1fr); column-gap:0 }
+  .sop-jump { width:7.35rem; transform:translateX(calc(-100% - 1.3rem)) }
+}
+@media (max-width:899px) {
+  .sop-grid { grid-template-columns:minmax(0,1fr); gap:1.3rem }
+  .sop-jump { position:static; width:auto }
+  .sop-jump a { display:inline-block; margin-right:.9rem; min-height:2.75rem }
+}
+
+.sop-document { min-width:0 }
+.sop-document p, .sop-document li { max-width:78ch; line-height:1.65 }
+.sop-document li { margin:.3em 0 .45em }
+.sop-document h3 { margin:1.55em 0 .55em; padding-bottom:.3em; border-bottom:1px solid #e1e8e9 }
+.sop-document-header { margin-bottom:1.2rem }
+.sop-control { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; max-width:46rem; margin:.9rem 0 0; border:1px solid #d8e3e5; padding:0; background:#f6f9f9 }
+.sop-control div { display:flex; gap:.4rem .8rem; flex-wrap:wrap; min-width:0; padding:.65rem .8rem }
+.sop-control dt { font-weight:700; margin:0 }
+.sop-control dd { margin:0 }
+.sop-table { overflow-x:auto; max-width:46rem; margin:.65rem 0 1.3rem }
+.sop-table:focus-visible { outline:2px solid #235963; outline-offset:2px }
+.sop-table table { margin:0; width:100%; min-width:27rem }
+.sop-table th,.sop-table td { vertical-align:top; overflow-wrap:break-word }
+.sop-table tbody th { font-weight:600 }
+.sop-table .sop-blank-table td { height:2.3rem }
+.sop-diagram { margin:1.4rem 0; max-width:36rem; padding:.8rem 1rem .55rem; border:1px solid #d8e3e5; background:#f6f9f9; color:#174c56 }
+.sop-diagram svg { display:block; width:100%; height:auto }
+.sop-diagram figcaption { margin-top:.25em; font-size:.86em }
+.record-fields { overflow-wrap:anywhere }
+@media (max-width:620px) { .sop-control { grid-template-columns:minmax(0,1fr) } }
+@media print { .sop-jump { display:none !important } .sop-grid { display:block } }
+
+
+.sop-content { --sheet-ink:#24343b; --sheet-rule:#bac8cb; --sheet-accent:#1c525b; }
+.sop-content .sop-document { max-width:51rem; margin-inline:auto; }
+.sop-sheet {
+  display:flex; flex-direction:column; aspect-ratio:8.5/11;
+  min-width:0; margin:0 0 1.65rem; padding:clamp(1.25rem,4.8vw,3.35rem);
+  color:var(--sheet-ink); background:#fff; border:1px solid #d8dfe1;
+  box-shadow:0 .22rem 1rem rgba(24,43,51,.10);
+}
+.sop-sheet-header, .sop-sheet-footer {
+  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;
+  gap:.22rem .8rem; color:#456068; font-size:.76rem; line-height:1.4;
+}
+.sop-sheet-header { padding-bottom:.62rem; margin-bottom:1.3rem; border-bottom:1px solid var(--sheet-rule); text-transform:uppercase; letter-spacing:.045em; }
+.sop-sheet-header strong { color:var(--sheet-accent); }
+.sop-sheet-footer { margin-top:auto; padding-top:.7rem; border-top:1px solid var(--sheet-rule); }
+.sop-sheet-content { padding-bottom:1.4rem; }
+.sop-sheet .sop-document-header { margin-bottom:1.1rem; }
+.sop-sheet .sop-document-header h2 { font-size:clamp(1.55rem,3vw,2.2rem); line-height:1.2; }
+.sop-sheet .sop-control { max-width:none; }
+.sop-sheet .sop-control div { padding:.48rem .65rem; }
+.sop-sheet .sop-table { max-width:none; }
+.sop-sheet .sop-table table { font-size:.92em; }
+.sop-sheet .sop-diagram { margin-top:0; }
+.sop-sheet .sop-sheet-content > :last-child { margin-bottom:0; }
+@media (max-width:899px) {
+  .sop-sheet { aspect-ratio:auto; margin-bottom:1.2rem; }
+}
+@media (max-width:550px) {
+  .sop-sheet { padding:1rem; }
+  .sop-sheet-header { margin-bottom:1rem; }
+  .sop-sheet .sop-table table { min-width:22rem; }
+}
+@media print {
+  @page { size:letter; margin:.58in .62in; }
+  #sidebar, #header, .sop-index > header, .sop-content > section > h1, .sop-content > section > hr { display:none !important; }
+  #main > .inner, #main > .inner > .sop-index, .sop-sheet { padding:0 !important; margin:0 !important; }
+  #main > .inner, .sop-content .sop-document { max-width:none; }
+  .sop-content > section { border:0 !important; margin:0; padding:0 !important; }
+  .sop-sheet { border:0; box-shadow:none; aspect-ratio:auto; min-height:9.65in; break-after:page; font-size:9.5pt; }
+  .sop-content > section:last-child .sop-sheet:last-of-type { break-after:auto; }
+  .sop-sheet .sop-table { overflow:visible; }
+  .sop-sheet .sop-table table { min-width:0; }
+  .sop-sheet .sop-diagram { max-width:4.6in; }
+  .sop-sheet h3 { break-after:avoid; }
+  .sop-sheet table, .sop-sheet figure { break-inside:avoid; }
+}
+
+
+/* The portfolio theme frames the samples; the sheets use their own document typography. */
+.sop-sheet {
+  --doc-ink:#203039; --doc-muted:#465861; --doc-accent:#174c56;
+  --doc-line:#b6c0c4; --doc-fill:#eef2f3;
+  color:var(--doc-ink); font-family:"Open Sans",Arial,sans-serif;
+  font-size:.96rem; font-weight:400; line-height:1.55;
+}
+.sop-sheet h2, .sop-sheet h3, .sop-sheet strong, .sop-sheet dt, .sop-sheet th {
+  font-family:inherit; font-weight:700; letter-spacing:normal;
+}
+.sop-sheet h2, .sop-sheet h3 { text-transform:none; color:var(--doc-ink) }
+.sop-sheet .sop-document-header h2 {
+  margin:0 0 .65rem; font-size:clamp(1.5rem,2.75vw,2.08rem); line-height:1.22;
+}
+.sop-sheet h3 {
+  padding:0; border:0; margin:1.05rem 0 .42rem;
+  font-size:1.17rem; line-height:1.3; color:var(--doc-accent);
+}
+.sop-sheet strong { color:inherit }
+.sop-sheet p, .sop-sheet li { font-family:inherit; font-size:inherit; line-height:inherit; color:inherit; }
+.sop-sheet p { margin:0 0 .66rem }
+.sop-sheet ol { margin:0 0 .7rem; padding-left:1.26rem; list-style:decimal outside }
+.sop-sheet ol li { margin:0 0 .4rem; padding-left:.18rem }
+.sop-sheet ol li::marker { font-family:inherit; font-weight:400 }
+.sop-sheet .sop-control {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  margin:.8rem 0 0; border:1px solid var(--doc-line); background:white;
+  color:var(--doc-ink); font-size:.88em;
+}
+.sop-sheet .sop-control div {
+  display:grid; grid-template-columns:minmax(6.25rem,.75fr) minmax(0,1.25fr);
+  gap:0; align-items:stretch; padding:0; min-width:0;
+}
+.sop-sheet .sop-control div:nth-child(2n+1) { border-right:1px solid var(--doc-line) }
+.sop-sheet .sop-control div:nth-child(-n+2) { border-bottom:1px solid var(--doc-line) }
+.sop-sheet .sop-control dt, .sop-sheet .sop-control dd {
+  display:block; margin:0; padding:.43rem .58rem; min-width:0; overflow-wrap:anywhere;
+}
+.sop-sheet .sop-control dt { background:var(--doc-fill); border-right:1px solid var(--doc-line) }
+.sop-sheet .sop-table table {
+  border-collapse:collapse; border-spacing:0; font-family:inherit; font-size:.88em;
+  color:var(--doc-ink); background:white; line-height:1.45;
+}
+.sop-sheet .sop-table table thead, .sop-sheet .sop-table table tbody, .sop-sheet .sop-table table tr {
+  border:0; background:white;
+}
+.sop-sheet .sop-table table th, .sop-sheet .sop-table table td {
+  border:1px solid var(--doc-line); vertical-align:top; padding:.47rem .62rem;
+  color:var(--doc-ink); text-align:left;
+}
+.sop-sheet .sop-table table thead th { background:var(--doc-fill) }
+.sop-sheet .sop-table table tbody th, .sop-sheet .sop-table table tbody td { background:white }
+.sop-sheet .sop-sheet-header, .sop-sheet .sop-sheet-footer {
+  font-family:inherit; color:var(--doc-muted); border-color:var(--doc-line);
+  font-size:.72rem; letter-spacing:.025em;
+}
+.sop-sheet .sop-sheet-header strong { color:var(--doc-accent) }
+.sop-sheet .sop-diagram { background:var(--doc-fill); border:0; color:var(--doc-ink) }
+.sop-sheet .sop-diagram svg text { font-family:"Open Sans",Arial,sans-serif }
+.sop-sheet .sop-diagram figcaption { font-size:.8rem; color:var(--doc-muted) }
+@media (max-width:620px) {
+  .sop-sheet .sop-control { grid-template-columns:minmax(0,1fr) }
+  .sop-sheet .sop-control div:nth-child(n) { border:0; border-bottom:1px solid var(--doc-line) }
+  .sop-sheet .sop-control div:last-child { border-bottom:0 }
+}
+@media print { .sop-sheet { font-size:9.5pt } }
+
+
+/* Paper outlines and rule lines are independent of the surrounding portfolio. */
+.sop-content > section .sop-document {
+  box-sizing:border-box; padding:clamp(.55rem,1.8vw,1.3rem);
+  background:#e9eef0; border:1px solid #d3dfe2;
+}
+.sop-document .sop-sheet {
+  border:1px solid #85989e; border-radius:0; background:#fff;
+  box-shadow:0 2px 6px rgba(26,43,49,.13);
+}
+.sop-document .sop-sheet + .sop-sheet { margin-top:1.7rem }
+.sop-document .sop-sheet .sop-control { border:1px solid #82979e }
+.sop-document .sop-sheet .sop-control div:nth-child(2n+1),
+.sop-document .sop-sheet .sop-control dt { border-right:1px solid #82979e }
+.sop-document .sop-sheet .sop-control div:nth-child(-n+2) { border-bottom:1px solid #82979e }
+.sop-document .sop-sheet .sop-control dt { background:#e7edef }
+.sop-document .sop-sheet .sop-table table th,
+.sop-document .sop-sheet .sop-table table td { border:1px solid #99aab0 }
+@media (max-width:620px) {
+  .sop-document .sop-sheet .sop-control div:nth-child(n) { border:0; border-bottom:1px solid #82979e; }
+  .sop-document .sop-sheet .sop-control div:last-child { border-bottom:0 }
+}
+@media print {
+  .sop-content > section .sop-document { padding:0; border:0; background:white; }
+  .sop-document .sop-sheet { border:0; box-shadow:none; }
+  .sop-document .sop-sheet + .sop-sheet { margin-top:0 }
+}
+
+</style>
+<section class="sop-index">
+  <header><p>Standard operating procedures</p></header>
+  <div class="sop-grid">
+    <nav class="sop-jump" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#hardware">Hardware</a>
+      <a href="#software">Software</a>
+    </nav>
+    <div class="sop-content">
+<section aria-labelledby="hardware">
+<h1 id="hardware" tabindex="-1">Hardware SOP - ISO 9001</h1>
+<hr>
+<article class="sop-document" aria-labelledby="hardware-title">
+<div class="sop-sheet">
+<header class="sop-sheet-header"><strong>QI-014 · Rev. 0.3</strong><span>Quality inspection</span></header>
+<div class="sop-sheet-content">
+<header class="sop-document-header">
+  <h2 id="hardware-title">Inspect a gearbox bearing bore</h2>
+  <dl class="sop-control">
+    <div><dt>Document</dt><dd>QI-014 · Rev. 0.3</dd></div>
+    <div><dt>Owner</dt><dd>Quality engineering</dd></div>
+    <div><dt>Approver</dt><dd>Quality manager</dd></div>
+    <div><dt>Effective date</dt><dd><time datetime="2026-10-21">October 21, 2026</time></dd></div>
+  </dl>
+</header>
+<p>Gearbox housing GH-240 | Bearing seat B1 | <a href="{{ '/drawings/gh-240-02-rev-c.html' | relative_url }}">Drawing GH-240-02, Rev. C</a></p>
+<h3>1. Scope and acceptance criteria</h3>
+<p>Inspect the finished B1 bearing seat after machining and before the housing moves to assembly. This procedure checks bore diameter at four locations. It does not verify the seat's position or full form.</p>
+<p>Only trained inspectors authorized by quality engineering may perform this inspection. Use the released drawing, procedure, and decision rule from the controlled document register. Stop if any required document is missing or obsolete.</p>
+<p>For drawing GH-240-02, Rev. C, each reading must be 40.000 to 40.025 mm. Measure at 5 mm and 15 mm below the mounting face. Viewed from the mounting face, direction A runs from the bore center to the flange index notch. Direction B is 90 degrees clockwise from A. If the drawing revision is different, stop and ask quality engineering for the current instruction.</p>
+<h3>2. Prepare and master the gauge</h3>
+<ol start="1">
+<li>Verify the part number, drawing revision, and lot or serial number. Select a bore gauge and certified setting ring approved for this diameter and tolerance. Verify that both are within calibration and traceable to their calibration records. Record the equipment IDs and calibration record references. Do not use overdue or damaged equipment.</li>
+<li>Clean the ring and bore contact surfaces using the approved method. If there is a burr or damage in the measuring area, stop and notify quality. Do not remove material as part of this check.</li>
+<li>Let the part and masters stabilize in the inspection area under the local measurement procedure. Master the gauge in the ring. Record the certified ring diameter and confirm how the gauge indicates a bore larger or smaller than the master.</li>
+</ol>
+<h3>3. Measure the bearing seat</h3>
+<ol start="4">
+<li>Set the gauge’s depth stop so the center of the measuring contacts is 5 mm below the mounting face. Use the <a href="{{ '/drawings/gh-240-02-rev-c.html' | relative_url }}">drawing GH-240-02, Rev. C</a> to align to direction A. Rock the gauge through alignment and record the turning-point reading. Repeat in direction B, then reset the stop to 15 mm and repeat both readings. Keep the contacts clear of the entry chamfer.</li>
+<li>Add the signed deviation to the certified ring diameter if the gauge reports deviation rather than diameter. Record the four diameters separately. Do not average them to make an out-of-limit reading pass.</li>
+</ol>
+</div>
+<footer class="sop-sheet-footer"><span>QI-014</span><span>Page 1 of 2</span></footer>
+</div>
+<div class="sop-sheet">
+<header class="sop-sheet-header"><strong>QI-014 · Rev. 0.3</strong><span>Quality inspection</span></header>
+<div class="sop-sheet-content">
+<figure class="sop-diagram">
+<svg viewBox="0 0 560 172" role="img" aria-labelledby="b1-title b1-description">
+  <title id="b1-title">Bearing seat B1: inspection directions and depths</title>
+  <desc id="b1-description">Looking into the bore from the mounting face, direction A runs from the center to the flange index notch; direction B is 90 degrees clockwise. Measure both directions at 5 and 15 mm from the face.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M88 25 H100 V14 H116 V25 H128 C150 33 163 48 163 78 C163 108 139 132 108 132 C77 132 53 108 53 78 C53 48 66 33 88 25Z"/>
+    <circle cx="108" cy="78" r="32"/>
+    <path d="M108 19 V116 M69 78 H148" stroke-dasharray="5 3"/>
+    <path d="M115 16 H160 L175 28"/>
+    <path d="M291 36 H330 V129 M394 129 V36 H444"/>
+    <path d="M319 53 H442 M319 95 H442" stroke-dasharray="5 4"/>
+    <path d="M331 116 H393 M337 112 L331 116 L337 120 M387 112 L393 116 L387 120"/>
+  </g>
+  <g fill="currentColor" font-family="Open Sans, Arial, sans-serif" font-size="15">
+    <text x="119" y="50">A</text><text x="148" y="71">B</text>
+    <text x="179" y="32">Index notch</text>
+    <text x="61" y="156">Mounting face view</text>
+    <text x="450" y="38">Mounting face</text>
+    <text x="450" y="58">5 mm</text>
+    <text x="450" y="100">15 mm</text>
+    <text x="349" y="111">B1</text>
+    <text x="320" y="156">Section through B1</text>
+  </g>
+</svg>
+<figcaption>B1 measuring locations (not to scale)</figcaption>
+</figure>
+<h3>4. Record the disposition</h3>
+<p>Recheck the gauge in the setting ring after the part. If it fails the zero verification limit or is found out of calibration, stop using it. Put the affected parts on hold and have quality assess results since the last acceptable check, including any parts already released.</p>
+<p>Apply <strong><a href="{{ '/drawings/gh-240-02-rev-c.html' | relative_url }}#decision-rule">QI-DR-01, Rev. 1</a></strong> to all four readings. Record the rule revision, measurement uncertainty, readings, and decision. The authorized reviewer signs off on B1 only. Release the housing to assembly only after the remaining checks on the inspection plan have been accepted.</p>
+<p>If a reading is outside the limits, or the available evidence does not support acceptance, identify and segregate the part, record the nonconformance, and notify quality. Quality records the disposition. Reinspect corrected parts before release. Do not average readings or change the drawing limits.</p>
+<h3 id="hardware-record-1">QI-014-F1 | Bearing bore inspection record</h3>
+<p class="record-fields">Part / lot: ________________________    Drawing rev.: ________    Date: ____________</p>
+<p class="record-fields">Inspector: ______________________    Gauge ID: ____________    Ring ID: __________</p>
+<p class="record-fields">Certified ring diameter (mm): __________    Post-check result: __________________</p>
+<p class="record-fields">Calibration record references: __________    Decision rule / rev.: __________    Expanded uncertainty U (mm): __________</p>
+<div class="sop-table" tabindex="0" role="region" aria-labelledby="hardware-record-1"><table class="sop-blank-table">
+<thead><tr><th scope="col">Depth from mounting face</th><th scope="col">Direction A (mm)</th><th scope="col">Direction B (mm)</th></tr></thead>
+<tbody><tr><th scope="row">5 mm</th><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><th scope="row">15 mm</th><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div>
+<p class="record-fields">Disposition: ______________________    Nonconformance record ID: ______________</p>
+<p class="record-fields">B1 acceptance reviewed by: ______________________    Date: _______________</p>
+<h3>5. Control the procedure and records</h3>
+<p>The quality manager approves revisions before issue. Quality engineering records the change, makes the current revision available at the inspection station, and removes superseded copies from use. File signed inspection and disposition records against the part or lot in the restricted quality records system. Retain them under the quality records schedule.</p>
+</div>
+<footer class="sop-sheet-footer"><span>QI-014</span><span>Page 2 of 2</span></footer>
+</div>
+</article>
+</section>
+<section aria-labelledby="software">
+<h1 id="software" tabindex="-1">Software SOP - ISO 9001</h1>
+<hr>
+<article class="sop-document" aria-labelledby="software-title">
+<div class="sop-sheet">
+<header class="sop-sheet-header"><strong>AP-012 · Rev. 0.3</strong><span>Accounts payable</span></header>
+<div class="sop-sheet-content">
+<header class="sop-document-header">
+  <h2 id="software-title">Recover a partial purchase invoice import</h2>
+  <dl class="sop-control">
+    <div><dt>Document</dt><dd>AP-012 · Rev. 0.3</dd></div>
+    <div><dt>Owner</dt><dd>Accounts payable lead</dd></div>
+    <div><dt>Approver</dt><dd>Controller</dd></div>
+    <div><dt>Effective date</dt><dd><time datetime="2026-12-04">December 4, 2026</time></dd></div>
+  </dl>
+</header>
+<p>System: XYZSoftware™</p>
+<h3>1. Scope and responsibilities</h3>
+<p>Use this procedure when a purchase invoice job in XYZSoftware finishes with some invoices created and others rejected. It applies to draft invoices only. The accounts payable analyst reconciles the batch; the accounts payable lead resolves duplicates and disputes; application support investigates unknown job outcomes. Use the current approved revision of this procedure and form AP-012-F1 from the controlled document register.</p>
+<p>Do not retry a job while it is still running. If the job was set to post invoices after import, send it to the accounts payable lead instead of using this procedure.</p>
+<h3>2. Identify what imported</h3>
+<ol start="1">
+<li>In Invoice Imports, open the original job. Save its ID, source file, and import results in the restricted batch record. Leave the original files unchanged. Keep each corrected file separately and record what changed, who made the correction, and which approved source supports it.</li>
+<li>Use Import Results to identify the invoices that were created. Select Download Rejects for the rejected data. Count invoices, not CSV lines: one invoice can have several item lines.</li>
+<li>Match both groups to the source batch. If you cannot account for an invoice, give application support the job ID and supplier invoice number before you retry.</li>
+</ol>
+<h3>3. Resolve the exceptions</h3>
+<div class="sop-table" tabindex="0" role="region" aria-label="Import exception decisions"><table>
+<thead><tr><th scope="col">Result</th><th scope="col">Action</th></tr></thead>
+<tbody><tr><th scope="row">Missing or invalid value</th><td>Verify the correction against the approved source. Correct a copy of the rejected data and keep all item lines for that invoice together. If you cannot verify the value, assign it to the accounts payable lead.</td></tr>
+<tr><th scope="row">Possible duplicate</th><td>Search draft and posted invoices by company, supplier, and supplier invoice number. Compare the invoice date, total, and currency with the approved source. If they all match, record the existing invoice ID and do not retry. If any field differs or multiple invoices match, record the IDs and discrepancies and send the exception to the accounts payable lead for disposition.</td></tr>
+<tr><th scope="row">Unknown result</th><td>Do not retry the invoice until application support confirms whether a record was created.</td></tr></tbody></table></div>
+</div>
+<footer class="sop-sheet-footer"><span>AP-012</span><span>Page 1 of 2</span></footer>
+</div>
+<div class="sop-sheet">
+<header class="sop-sheet-header"><strong>AP-012 · Rev. 0.3</strong><span>Accounts payable</span></header>
+<div class="sop-sheet-content">
+<h3>4. Retry and close the batch</h3>
+<ol start="4">
+<li>Immediately before retrying, repeat the duplicate search for every invoice in the retry file. If a matching draft or posted invoice now exists, remove that invoice and all its item lines from the retry file; record the existing invoice ID. If there is a discrepancy, remove the invoice and leave the exception open. In Invoice Imports, start a new job in Create Drafts mode with Post After Import off. If no invoices remain, skip the retry and reconcile the batch.</li>
+<li>Review any validation errors before selecting Run Import. Link the new job ID to the original. For each accepted retry, verify the invoice ID and confirm the invoice is still in Draft.</li>
+<li>Assign one outcome to each original invoice: created on the original import, created on retry, matched to an existing invoice, or unresolved. Do not close the batch if counts differ or any exception is open. Record each open exception, its owner, and the next action.</li>
+<li>A second authorized accounts payable reviewer verifies the counts, the exception decisions, and the resulting invoice IDs. Record the reviewer's name and approval date before closing the batch. Approval closes the import record only; it does not authorize invoice posting or payment.</li>
+</ol>
+<h3 id="software-record-1">AP-012-F1 | Batch reconciliation record</h3>
+<p class="record-fields">Original job: ____________________    Retry job: _________________________________</p>
+<p class="record-fields">Analyst: _________________________    Date: ___________________________________</p>
+<p class="record-fields">Reviewed by: ____________________    Approval date: __________________________</p>
+<div class="sop-table" tabindex="0" role="region" aria-labelledby="software-record-1"><table class="sop-blank-table">
+<thead><tr><th scope="col">Source count</th><th scope="col">Original accepts</th><th scope="col">Retry accepts</th><th scope="col">Existing invoices</th><th scope="col">Unresolved</th></tr></thead>
+<tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div>
+<h3 id="software-record-2">Exception record</h3>
+<div class="sop-table" tabindex="0" role="region" aria-labelledby="software-record-2"><table class="sop-blank-table">
+<thead><tr><th scope="col">Supplier invoice</th><th scope="col">Result or difference</th><th scope="col">Owner / ticket</th><th scope="col">Resolution</th></tr></thead>
+<tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div>
+<h3>5. Control the procedure and records</h3>
+<p>The controller approves changes before issue. The accounts payable lead records each revision and replaces superseded copies in the controlled register. Keep source and corrected files, import results, exception decisions, and approval in the restricted batch record. Limit access to authorized staff and retain records under the approved retention schedule.</p>
+</div>
+<footer class="sop-sheet-footer"><span>AP-012</span><span>Page 2 of 2</span></footer>
+</div>
+</article>
+</section>
+    </div>
+  </div>
+</section>
